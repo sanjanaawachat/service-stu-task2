@@ -1,0 +1,65 @@
+<div class="container">
+<div class="card">
+  <div class="card-body">
+   <form #stuForm="ngForm" (ngSubmit)="onAddStudent()">
+
+      <div class="form-group mb-2">
+        <label>First Name*</label>
+        <input
+          type="text"
+          class="form-control"
+          name="fname"
+          ngModel
+          required>
+      </div>
+
+      <div class="form-group mb-2">
+        <label>Last Name*</label>
+        <input
+          type="text"
+          class="form-control"
+          name="lname"
+          ngModel
+          required>
+      </div>
+
+      <div class="form-group mb-2">
+        <label>Email*</label>
+        <input
+          type="email"
+          class="form-control"
+          name="email"
+          ngModel
+          required>
+      </div>
+
+      <div class="form-group mb-3">
+        <label>Contact*</label>
+        <input
+          type="text"
+          class="form-control"
+          name="contact"
+          ngModel
+          required>
+      </div>
+
+      <button *ngIf="!Isineditmode"
+        class="btn btn-block btn-primary"
+        [disabled]="!stuForm.valid">
+        Add Student
+      </button>
+
+        <button 
+        *ngIf="Isineditmode"
+        (click)="onupdatestu()"
+        class="btn btn-block btn-warning"
+        [disabled]="!stuForm.valid">
+        Update Student
+      </button>
+
+    </form>
+
+  </div>
+</div>
+ 
+</div>
